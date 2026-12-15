@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://demoqa.com/automation-practice-form');
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).fill('tvn');
+  await page.getByRole('textbox', { name: 'Last Name' }).click();
+  await page.getByRole('textbox', { name: 'Last Name' }).fill('vasista');
+  await page.getByRole('textbox', { name: 'name@example.com' }).click();
+  await page.getByRole('textbox', { name: 'name@example.com' }).fill('vasista@gmail.com');
+  await page.getByText('MaleFemaleOther').click();
+  await page.getByText('Male', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Male', exact: true }).check();
+  await page.getByRole('textbox', { name: 'Mobile Number' }).click();
+  await page.getByRole('textbox', { name: 'Mobile Number' }).fill('8892932010');
+  await page.locator('.subjects-auto-complete__input-container').click();
+  await page.locator('#subjectsInput').fill('maths');
+  await page.getByRole('option', { name: 'Maths' }).click();
+  await page.getByText('Sports').click();
+  await page.getByRole('checkbox', { name: 'Sports' }).check();
+  await page.getByText('Reading').click();
+  await page.getByRole('checkbox', { name: 'Reading' }).check();
+  await page.getByText('Music').click();
+  await page.getByRole('checkbox', { name: 'Music' }).check();
+  await page.getByRole('textbox', { name: 'Current Address' }).click();
+  await page.getByRole('textbox', { name: 'Current Address' }).fill('we,come to india');
+  await page.locator('#react-select-3-input').click();
+  await page.getByRole('option', { name: 'Haryana' }).click();
+  await page.locator('.css-t3ipsp-control > .css-hlgwow > .css-19bb58m').click();
+  await page.getByRole('option', { name: 'Panipat' }).click();
+  await expect(page.getByRole('button', { name: 'Submit' })).toBeVisible();
+  await expect(page.locator('h5')).toContainText('Student Registration Form');
+});
