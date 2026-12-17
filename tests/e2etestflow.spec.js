@@ -11,11 +11,10 @@ const properties= propertiesReader({sourceFile:path.join(__dirname,'../config.pr
 test('E2E flow test',async({ page }) => {
     
 
-
+console.log('Able to login ')
 const LP =new LoginPage(page);
 const PP=new ProductPage(page);
 const CP=new CheckoutPage(page); 
-
 
 await page.goto(properties.get('url'));
 
@@ -31,7 +30,6 @@ console.log('Able to Navigate to Product Details Page ')
 const originalPrice=await PP.getPrice();
 await PP.addToCart();
 await PP.goToCart();
-
 
 //await page.waitForTimeout(5000);
 

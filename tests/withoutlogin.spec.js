@@ -14,3 +14,10 @@ test('login flow',async({ page }) => {
   await expect(page.locator('.add-to-cart')).toBeVisible();
 
 });
+
+
+//cookies
+
+
+
+//session id
