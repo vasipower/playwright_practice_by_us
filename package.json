@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
- "scripts": {
+  "scripts": {
     "allure:generate": "allure generate ./allure-results -o ./allure-report --clean",
     "allure:open": "allure open ./allure-report"
   },
@@ -15,5 +15,8 @@
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "allure-playwright": "^3.16.0"
+  },
+  "dependencies": {
+    "properties-reader": "^3.0.1"
   }
 }
