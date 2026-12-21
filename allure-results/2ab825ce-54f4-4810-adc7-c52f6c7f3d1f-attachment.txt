@@ -1,2 +1,0 @@
-Able to login 
-Able to Navigate to Product Details Page 

@@ -1,4 +1,0 @@
-Able to login 
-Able to Navigate to Product Details Page 
-Able to verify tge price 
-Able to naviagte to cart completion screen 

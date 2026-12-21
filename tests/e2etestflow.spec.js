@@ -8,30 +8,34 @@ const{ propertiesReader}= require('properties-reader');
 const properties= propertiesReader({sourceFile:path.join(__dirname,'../config.properties')});
 
 
-test('E2E flow test',async({ page }) => {
-    
+let LP,PP,CP;
 
-console.log('Able to login ')
-const LP =new LoginPage(page);
-const PP=new ProductPage(page);
-const CP=new CheckoutPage(page); 
+test.beforeEach(async({page})=>{
+
+     LP =new LoginPage(page); 
+     PP=new ProductPage(page);
+    CP=new CheckoutPage(page); 
 
 await page.goto(properties.get('url'));
-
-
-//await loginPage.login(properties.get('username'),properties.get('password'));
 await LP.loginMethod(properties.get('username'),properties.get('password'));
-//await page.waitForTimeout(5000);
-console.log('Able to login ')
+   console.log('execution is started before each--->>>>>')
+});
+
+
+test.afterAll(async()=>{
+
+console.log('execution is completed')
+});
+
+test('E2E flow test',async({ page }) => {
 
 await PP.selectBackpack();
-console.log('Able to Navigate to Product Details Page ')
+console.log('Able to Navigate to Product Details Page--->>>>>');
 
 const originalPrice=await PP.getPrice();
 await PP.addToCart();
 await PP.goToCart();
 
-//await page.waitForTimeout(5000);
 
 const PriceInCheckoutPage=await CP.getPriceInCartPage();
 await expect(PriceInCheckoutPage).toBe(originalPrice);
@@ -50,9 +54,17 @@ await expect(overviewPagePrice).toBe(originalPrice);
 
 await CP.clickOnfinishBtn();
 const headerTxt= page.locator('.complete-header')
-await expect(headerTxt).toHaveText('Thank you for your order!')
+//await expect(headerTxt).toHaveText('Thank you for your order!')
+await expect(headerTxt).toHaveText(properties.get('successmessage'))
 console.log('Able to complete the flow  ')
 });
 
 
 
+test('E2E flow test for 2nd test case',async({ page }) => {
+
+    await page.waitForTimeout(5000);
+
+console.log('execution is  for 2nd test case --->>>>>')
+
+    });

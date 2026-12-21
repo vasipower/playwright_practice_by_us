@@ -1,1 +1,0 @@
-tested the exact element screenshot feature

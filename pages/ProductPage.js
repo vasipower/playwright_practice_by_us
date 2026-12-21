@@ -30,7 +30,17 @@ async addToCart(){
 
 async goToCart(){
 
-    await this.cartIcon.click();
+   
+ await this.cartIcon.click();
+   // const {page}=this;
+
+// await Promise.all([
+
+//      page.waitForResponse(res=>res.url().includes('cart')&& res.status()===200), await this.cartIcon.click()
+
+
+// ]);
+
 
 }
 
