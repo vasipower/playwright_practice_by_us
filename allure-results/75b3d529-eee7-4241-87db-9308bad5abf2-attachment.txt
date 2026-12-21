@@ -1,0 +1,6 @@
+execution is started before each--->>>>>
+Able to Navigate to Product Details Page--->>>>>
+Able to verify tge price 
+Able to naviagte to cart completion screen 
+Able to complete the flow  
+execution is completed
