@@ -35,13 +35,7 @@ console.log('Able to Navigate to Product Details Page--->>>>>');
 const originalPrice=await PP.getPrice();
 await PP.addToCart();
 
-
-
-const responsePromise = page.waitForResponse(res => res.url().includes('cart') && res.status() === 200);
-
-//await inventoryPage.cartIcon.click(); 
 await PP.goToCart();
-await responsePromise;
 
 const PriceInCheckoutPage=await CP.getPriceInCartPage();
 await expect(PriceInCheckoutPage).toBe(originalPrice);

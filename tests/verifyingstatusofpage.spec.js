@@ -34,7 +34,6 @@ const originalPrice=await PP.getPrice();
 await PP.addToCart();
 
 
-
 //const responsePromise = page.waitForResponse(res => res.url().includes('cart') && res.status() === 200);
 //await inventoryPage.cartIcon.click(); 
 //await PP.goToCart();
@@ -51,9 +50,10 @@ await PP.addToCart();
 //        PP.goToCart()
 //     ]);
 
- await Promise.all([
-page.waitForURL('**/cart.html'), PP.goToCart()
 
+ await Promise.all([
+     page.waitForTimeout(5000),
+page.waitForURL('**/cart.html'), PP.goToCart()
       ]);
 
 const PriceInCheckoutPage=await CP.getPriceInCartPage();
